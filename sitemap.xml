@@ -4,6 +4,15 @@
         <loc>https://everse.software/schemas/</loc>
       </url>
       <url>
+        <loc>https://everse.software/schemas/assessment/0.0.2/</loc>
+      </url>
+      <url>
+        <loc>https://everse.software/schemas/assessment/0.0.3/</loc>
+      </url>
+      <url>
+        <loc>https://everse.software/schemas/assessment/dev/</loc>
+      </url>
+      <url>
         <loc>https://everse.software/schemas/quality_dimensions/</loc>
       </url>
       <url>
