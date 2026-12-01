@@ -1,5 +1,5 @@
 {
-    "@context": "https://w3id.org/everse/rsqa/0.0.1/",
+    "@context": "https://w3id.org/everse/rsqa/",
     "@type": "SoftwareQualityAssessment",
     "name": "Quality Assessment for CFFinit v2.3.1",
     "description": "An automated assessment of the CFFinit tool based on the EVERSE software quality indicators, run on 2025-06-19.",
@@ -46,8 +46,24 @@
 
             "process": "Searches for a 'CITATION.cff' file in the repository root and validates its syntax.",
             "status": { "@id": "schema:CompletedActionStatus" },
-            "output": "valid",
+            "output": "true",
             "evidence": "Found valid CITATION.cff file in repository root."
+        },
+        {
+            "@type": "CheckResult",
+            "assessesIndicator": { "@id": "https://w3id.org/everse/i/indicators/code_duplication_ok" },
+            "checkingSoftware": {
+                "@type": "schema:SoftwareApplication",
+                "name": "pyscn",
+                "softwareVersion": "0.5.2"
+            },
+
+            "process": "Calculates the percentage of code duplication in a project. If biigger than 20%, the check will fail .",
+            "raw_value": "Percentage of duplication: 25.44642857142857%; 57 duplicated fragments.",
+            "threshold": "20",
+            "status": { "@id": "schema:CompletedActionStatus" },
+            "output": "false",
+            "evidence": "Percentage of duplication is 25%, above the required threshold"
         }
     ]
 }
