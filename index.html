@@ -187,6 +187,23 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Everse metadata schemas
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="" class="md-nav__link md-nav__link--active">
         
   
@@ -202,6 +219,76 @@
   
 
       </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#versioning-release-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Versioning &amp; Release Policy
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Versioning &amp; Release Policy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-versioning-logic" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. Versioning logic
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-directory-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Directory structure
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-developing-and-releasing-a-new-schema-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Developing and releasing a new schema version
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -1587,6 +1674,11 @@
                       
                     
                     
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
                   
                   <div class="md-sidebar__inner">
                     
@@ -1598,6 +1690,64 @@
   
     
   
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#versioning-release-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Versioning &amp; Release Policy
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Versioning &amp; Release Policy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-versioning-logic" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. Versioning logic
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-directory-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Directory structure
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-developing-and-releasing-a-new-schema-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Developing and releasing a new schema version
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
   
 </nav>
                   </div>
@@ -1617,8 +1767,59 @@
 <h1 id="everse-metadata-schemas">Everse metadata schemas<a class="headerlink" href="#everse-metadata-schemas" title="Permanent link">&para;</a></h1>
 <p><a href="https://doi.org/10.5281/zenodo.17736584"><img alt="DOI" src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.17736584-blue" /></a></p>
 <p>A repository to describe metadata schemas used in the EVERSE project.</p>
-<p>Most of these schemas will reuse existing vocabularies.</p>
+<p>We currently have 4 main schemas:
+- Quality assessment schema: <a href="https://w3id.org/everse/rsqa/">https://w3id.org/everse/rsqa/</a>. Used to describe assessment results from tools
+- Quality indicators schema: <a href="https://w3id.org/everse/rsqi/">https://w3id.org/everse/rsqi/</a>. Used to describe indicators and their purpose.
+- Quality dimensions schema: <a href="https://w3id.org/everse/rsqd/">https://w3id.org/everse/rsqd/</a>. Used to describe dimensions associated with indicators
+- Research Software schema: <a href="https://w3id.org/everse/rs/">https://w3id.org/everse/rs/</a>. Used to describe software tools in the TechRadar</p>
+<p>Most of these schemas will reuse existing vocabularies such as Schema.org.</p>
 <p><a href="https://everse.software/schemas/">https://everse.software/schemas/</a></p>
+<h2 id="versioning-release-policy">Versioning &amp; Release Policy<a class="headerlink" href="#versioning-release-policy" title="Permanent link">&para;</a></h2>
+<p>This repository uses <strong>Semantic Versioning</strong> for each schema. This means the <code>software</code> schema and the <code>indicators</code> schema have their own version numbers and release cycles.</p>
+<h3 id="1-versioning-logic">1. Versioning logic<a class="headerlink" href="#1-versioning-logic" title="Permanent link">&para;</a></h3>
+<p>We follow <a href="https://semver.org/">SemVer 2.0.0</a> convention.</p>
+<h3 id="2-directory-structure">2. Directory structure<a class="headerlink" href="#2-directory-structure" title="Permanent link">&para;</a></h3>
+<p>To ensure stable URLs, we maintain the following structure:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>/schemas
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>  /[schema-name]
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    /1.0.0      &lt;-- Immutable snapshot of version 1.0.0
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    /1.1.0      &lt;-- Immutable snapshot of version 1.1.0
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    /dev        &lt;-- Development version
+</span></code></pre></div>
+<h3 id="3-developing-and-releasing-a-new-schema-version">3. Developing and releasing a new schema version<a class="headerlink" href="#3-developing-and-releasing-a-new-schema-version" title="Permanent link">&para;</a></h3>
+<p>(for maintainers)</p>
+<p>Changes to the schemas are made in the <code>dev</code> directories. <strong>NEVER</strong> modify a previous version (e.g. <code>schemas/software/v0.1.0</code>) directory.</p>
+<p>Follow these steps to release a a new version (e.g., updating the <code>software</code> schema from <code>v1.1.0</code> to <code>v1.2.0</code>).</p>
+<ol>
+<li>
+<p>Copy the contents of <code>dev</code> into the <code>v1.2.0</code> folder:
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>cp<span class="w"> </span>-r<span class="w"> </span>schemas/software/dev<span class="w"> </span>schemas/software/latest
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>cp<span class="w"> </span>-r<span class="w"> </span>schemas/software/dev<span class="w"> </span>schemas/software/v1.2.0
+</span></code></pre></div></p>
+</li>
+<li>
+<p>Commit your changes:
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>git<span class="w"> </span>add<span class="w"> </span>schemas/software/latest
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>git<span class="w"> </span>add<span class="w"> </span>schemas/software/v1.2.0
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"software release v1.2.0"</span><span class="sb">`</span>
+</span></code></pre></div></p>
+</li>
+<li>
+<p>Create a <strong>prefixed git tag</strong>. This is crucial for independent releases:
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>git<span class="w"> </span>tag<span class="w"> </span>-a<span class="w"> </span>software/v1.2.0<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Release software schema v1.2.0"</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>software/v1.2.0
+</span></code></pre></div></p>
+</li>
+<li>
+<p>Create the GitHub Release</p>
+<ul>
+<li>Go to the <strong>Releases</strong> section of the repository.</li>
+<li>Draft a new release and select the tag <code>software/v1.2.0</code>.</li>
+<li>Title the release: <code>Software Schema v1.2.0</code>.</li>
+<li>Include a brief changelog of what was added or changed.</li>
+</ul>
+</li>
+</ol>
 
 
 
