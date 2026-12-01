@@ -7,7 +7,7 @@
     "owl"  : "http://www.w3.org/2002/07/owl#",
     "dcat" : "http://www.w3.org/ns/dcat#",
     "dqv"  : "http://www.w3.org/ns/dqv#",
-    "schema": "http://schema.org/",
+    "schema": "https://schema.org/",
     "vivo": "http://vivoweb.org/ontology/core#",
     "contact": { "@id": "dcat:contactPoint", "@type": "@id"},
     "author": { "@id": "schema:author", "@type": "@id"},
