@@ -22,6 +22,9 @@
         <loc>https://everse.software/schemas/quality_dimensions/0.0.2/</loc>
       </url>
       <url>
+        <loc>https://everse.software/schemas/quality_dimensions/0.0.3/</loc>
+      </url>
+      <url>
         <loc>https://everse.software/schemas/quality_dimensions/dev/</loc>
       </url>
       <url>
@@ -32,6 +35,9 @@
       </url>
       <url>
         <loc>https://everse.software/schemas/quality_indicators/0.0.2/</loc>
+      </url>
+      <url>
+        <loc>https://everse.software/schemas/quality_indicators/0.0.3/</loc>
       </url>
       <url>
         <loc>https://everse.software/schemas/quality_indicators/dev/</loc>
