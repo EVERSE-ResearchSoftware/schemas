@@ -13,7 +13,7 @@ the RSQKit collection of tools.
 
 | Namespace prefix | Namespace URI |
 |---|---|
-|schema|[http://schema.org/](http://schema.org/)|
+|schema|[https://schema.org/](https://schema.org/)|
 |codemeta|[https://codemeta.github.io/terms/](https://codemeta.github.io/terms/)|
 |rsqd|[https://w3id.org/everse/rsqd#](https://w3id.org/everse/rsqd#)|
 |rsqi|[https://w3id.org/everse/rsqi#](https://w3id.org/everse/rsqi#)|
