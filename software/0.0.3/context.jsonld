@@ -1,6 +1,6 @@
 {
   "@context": {
-    "schema": "http://schema.org/",
+    "schema": "https://schema.org/",
     "rsqd": "https://w3id.org/everse/rsqd#",
     "rsqi": "https://w3id.org/everse/rsqi#",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
