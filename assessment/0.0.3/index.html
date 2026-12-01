@@ -2007,7 +2007,7 @@
 <li>Version: 0.0.3</li>
 <li>Identifier: <a href="https://w3id.org/everse/rsqa#">https://w3id.org/everse/rsqa#</a></li>
 <li>Version identifier: <a href="https://w3id.org/everse/rsqa/0.0.3">https://w3id.org/everse/rsqa/0.0.3</a></li>
-<li>Author: Faruk Diblen, EVERSE Consortium</li>
+<li>Author: Faruk Diblen, Daniel Garijo, Tom Francois, Thomas Vuillaume, EVERSE Consortium</li>
 </ul>
 <p>A repository to describe the Research Software Quality Assessment results used in the EVERSE project. This schema allows for capturing the outcomes of software quality assessments, including individual check results and their associated evidence.</p>
 <h2 id="namespaces-used-in-this-document">Namespaces used in this document<a class="headerlink" href="#namespaces-used-in-this-document" title="Permanent link">&para;</a></h2>
@@ -2033,7 +2033,7 @@
 </tr>
 <tr>
 <td>schema</td>
-<td><a href="http://schema.org/">http://schema.org/</a></td>
+<td><a href="https://schema.org/">https://schema.org/</a></td>
 </tr>
 <tr>
 <td>dcterms</td>
@@ -2185,7 +2185,11 @@
 <li>SubPropertyOf: schema:object</li>
 </ul>
 <h3 id="rsqacheckoutput">rsqa:checkOutput<a class="headerlink" href="#rsqacheckoutput" title="Permanent link">&para;</a></h3>
-<p>The result value of the check (e.g., true / false / indeterminate).</p>
+<p>The result value of the check (i.e., true / false / indeterminate). </p>
+<p>Accepted values: 
+- true: the check passes.
+- false: the check does not pass.
+- indeterminate: the check could not complete (e.g., an internet issue)</p>
 <ul>
 <li>Domain: rsqa:CheckResult</li>
 <li>Range: schema:Text</li>
