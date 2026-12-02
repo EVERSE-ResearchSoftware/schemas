@@ -16,23 +16,13 @@
         "@context": {
             "title": "JSON-LD context, usually https://w3id.org/everse/rsqa/<version>",
             "anyOf": [
-                {
-                    "type": "string",
-                    "format": "uri"
-                },
-                {
-                    "type": "object"
-                },
-                {
-                    "type": "array"
-                }
+                { "type": "string", "format": "uri" },
+                { "type": "object" },
+                { "type": "array" }
             ]
         },
         "@type": {
-            "enum": [
-                "SoftwareQualityAssessment",
-                "rsqa:SoftwareQualityAssessment"
-            ]
+            "enum": ["SoftwareQualityAssessment", "rsqa:SoftwareQualityAssessment"]
         },
         "name": {
             "type": "string",
@@ -43,26 +33,13 @@
         },
         "creator": {
             "type": "object",
-            "required": [
-                "@type",
-                "name"
-            ],
+            "required": ["@type", "name"],
             "properties": {
                 "@type": {
-                    "enum": [
-                        "schema:Person",
-                        "schema:Organization",
-                        "Person",
-                        "Organization"
-                    ]
+                    "enum": ["schema:Person", "schema:Organization", "Person", "Organization"]
                 },
-                "name": {
-                    "type": "string",
-                    "minLength": 1
-                },
-                "email": {
-                    "type": "string"
-                }
+                "name": { "type": "string", "minLength": 1 },
+                "email": { "type": "string" }
             }
         },
         "dateCreated": {
@@ -82,54 +59,28 @@
         "checks": {
             "type": "array",
             "minItems": 1,
-            "items": {
-                "$ref": "#/$defs/checkResult"
-            }
+            "items": { "$ref": "#/$defs/checkResult" }
         }
     },
     "$defs": {
         "uriReference": {
             "type": "object",
-            "required": [
-                "@id"
-            ],
+            "required": ["@id"],
             "properties": {
-                "@id": {
-                    "type": "string",
-                    "format": "uri",
-                    "pattern": "^https?://"
-                }
+                "@id": { "type": "string", "format": "uri", "pattern": "^https?://" }
             }
         },
         "softwareApplication": {
             "type": "object",
-            "required": [
-                "@type",
-                "name"
-            ],
+            "required": ["@type", "name"],
             "properties": {
                 "@type": {
-                    "enum": [
-                        "schema:SoftwareApplication",
-                        "SoftwareApplication",
-                        "rs:SoftwareApplication"
-                    ]
+                    "enum": ["schema:SoftwareApplication", "SoftwareApplication", "rs:SoftwareApplication"]
                 },
-                "@id": {
-                    "type": "string",
-                    "format": "uri"
-                },
-                "name": {
-                    "type": "string",
-                    "minLength": 1
-                },
-                "softwareVersion": {
-                    "type": "string"
-                },
-                "url": {
-                    "type": "string",
-                    "format": "uri"
-                }
+                "@id": { "type": "string", "format": "uri" },
+                "name": { "type": "string", "minLength": 1 },
+                "softwareVersion": { "type": "string" },
+                "url": { "type": "string", "format": "uri" }
             }
         },
         "checkResult": {
@@ -143,19 +94,14 @@
             ],
             "properties": {
                 "@type": {
-                    "enum": [
-                        "CheckResult",
-                        "rsqa:CheckResult"
-                    ]
+                    "enum": ["CheckResult", "rsqa:CheckResult"]
                 },
                 "assessesIndicator": {
                     "$ref": "#/$defs/uriReference"
                 },
                 "checkingSoftware": {
                     "allOf": [
-                        {
-                            "$ref": "#/$defs/softwareApplication"
-                        },
+                        { "$ref": "#/$defs/softwareApplication" },
                         {
                             "properties": {
                                 "@id": {
@@ -166,42 +112,24 @@
                         }
                     ]
                 },
-                "process": {
-                    "type": "string"
-                },
+                "process": { "type": "string" },
                 "status": {
                     "type": "object",
-                    "required": [
-                        "@id"
-                    ],
+                    "required": ["@id"],
                     "properties": {
                         "@id": {
-                            "enum": [
-                                "schema:CompletedActionStatus",
-                                "schema:FailedActionStatus",
-                                "schema:ActiveActionStatus",
-                                "schema:PotentialActionStatus"
-                            ]
+                            "type": "string",
+                            "pattern": "^(schema:|https?://schema\\.org/)(Completed|Failed|Active|Potential)ActionStatus$"
                         }
                     }
                 },
                 "output": {
                     "title": "Result of the check: true (passes), false (does not pass) or indeterminate (could not complete)",
-                    "enum": [
-                        "true",
-                        "false",
-                        "indeterminate"
-                    ]
+                    "enum": ["true", "false", "indeterminate"]
                 },
-                "evidence": {
-                    "type": "string"
-                },
-                "raw_value": {
-                    "type": "string"
-                },
-                "threshold": {
-                    "type": "string"
-                }
+                "evidence": { "type": "string" },
+                "raw_value": { "type": "string" },
+                "threshold": { "type": "string" }
             }
         }
     }
