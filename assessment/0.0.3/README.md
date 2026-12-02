@@ -3,7 +3,7 @@
 - Version: 0.0.3
 - Identifier: https://w3id.org/everse/rsqa#
 - Version identifier: https://w3id.org/everse/rsqa/0.0.3
-- Author: Faruk Diblen, EVERSE Consortium
+- Author: Faruk Diblen, Daniel Garijo, Tom Francois, Thomas Vuillaume, EVERSE Consortium
 
 A repository to describe the Research Software Quality Assessment results used in the EVERSE project. This schema allows for capturing the outcomes of software quality assessments, including individual check results and their associated evidence.
 
@@ -14,7 +14,7 @@ A repository to describe the Research Software Quality Assessment results used i
 | rsqa             | [https://w3id.org/everse/rsqa#](https://w3id.org/everse/rsqa#) |
 | rsqi             | [https://w3id.org/everse/rsqi#](https://w3id.org/everse/rsqi#) |
 | rs               | [https://w3id.org/everse/rs#](https://w3id.org/everse/rs#)     |
-| schema           | [http://schema.org/](http://schema.org/)                       |
+| schema           | [https://schema.org/](https://schema.org/)                       |
 | dcterms          | [http://purl.org/dc/terms/](http://purl.org/dc/terms/)         |
 
 ## Definitions
@@ -86,7 +86,12 @@ The specific quality indicator that this check assesses.
 
 ### rsqa:checkOutput
 
-The result value of the check (e.g., true / false / indeterminate).
+The result value of the check (i.e., true / false / indeterminate). 
+
+Accepted values: 
+- true: the check passes.
+- false: the check does not pass.
+- indeterminate: the check could not complete (e.g., an internet issue)
 
 - Domain: rsqa:CheckResult
 - Range: schema:Text

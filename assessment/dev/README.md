@@ -1,9 +1,9 @@
 # RS Quality Assessment metadata schema
 
-- Version: dev (next release, not yet published)
+- Version: 0.0.3
 - Identifier: https://w3id.org/everse/rsqa#
-- Version identifier: https://w3id.org/everse/rsqa/dev
-- Author: Faruk Diblen, EVERSE Consortium
+- Version identifier: https://w3id.org/everse/rsqa/0.0.3
+- Author: Faruk Diblen, Daniel Garijo, Tom Francois, Thomas Vuillaume, EVERSE Consortium
 
 A repository to describe the Research Software Quality Assessment results used in the EVERSE project. This schema allows for capturing the outcomes of software quality assessments, including individual check results and their associated evidence.
 
@@ -14,7 +14,7 @@ A repository to describe the Research Software Quality Assessment results used i
 | rsqa             | [https://w3id.org/everse/rsqa#](https://w3id.org/everse/rsqa#) |
 | rsqi             | [https://w3id.org/everse/rsqi#](https://w3id.org/everse/rsqi#) |
 | rs               | [https://w3id.org/everse/rs#](https://w3id.org/everse/rs#)     |
-| schema           | [http://schema.org/](http://schema.org/)                       |
+| schema           | [https://schema.org/](https://schema.org/)                       |
 | dcterms          | [http://purl.org/dc/terms/](http://purl.org/dc/terms/)         |
 
 ## Definitions
@@ -50,35 +50,16 @@ The following metadata attributes define a Check Result:
 | Checking software  | checkingSoftware  | [rsqa:checkingSoftware](https://w3id.org/everse/rsqa#checkingSoftware)   | [rs:SoftwareApplication](https://w3id.org/everse/rs#SoftwareApplication)                     |
 | Process            | process           | [schema:actionProcess](https://schema.org/actionProcess)                 | [schema:Text](https://schema.org/Text) (String)                                              |
 | Status             | status            | [schema:actionStatus](https://schema.org/actionStatus)                   | [schema:ActionStatusType](https://schema.org/ActionStatusType) (URL)                         |
-| Output             | output            | [rsqa:checkOutput](https://w3id.org/everse/rsqa#checkOutput)             | One of `pass`, `fail`, `not_applicable` (String). See [Check output values](#check-output-values) |
+| Output             | output            | [rsqa:checkOutput](https://w3id.org/everse/rsqa#checkOutput)             | One of `true`, `false`, `indeterminate` (String). See [rsqa:checkOutput](#rsqacheckoutput) |
 | Evidence           | evidence          | [rsqa:checkEvidence](https://w3id.org/everse/rsqa#checkEvidence)         | [schema:Text](https://schema.org/Text)  (String)                               |
 | Raw value          | raw_value         | [rsqa:checkRawValue](https://w3id.org/everse/rsqa#checkRawValue)         | [schema:Text](https://schema.org/Text)  (String)                               |
 | Threshold          | threshold         | [rsqa:checkThreshold](https://w3id.org/everse/rsqa#checkThreshold)       | [schema:Text](https://schema.org/Text)  (String)                               |
 
-Required keys: `@type`, `assessesIndicator`, `checkingSoftware`, `status`, and `output` when the status is `schema:CompletedActionStatus`.
+Required keys: `@type`, `assessesIndicator`, `checkingSoftware`, `status` and `output`.
+
+`output` is one of the lowercase strings `true`, `false` or `indeterminate`. Tools map their own result (`valid`, `pass`, a score above a threshold...) to one of these values. JSON booleans and other strings (`error`, `pass`...) are not valid.
 
 When `checkingSoftware` has an `@id`, it must follow the pattern `https://w3id.org/everse/tools/<name>`.
-
-### Check output values
-
-`output` holds the verdict of the check. The schema fixes its values so that results from different tools can be compared and aggregated. A tool must map its own result (`true`, `valid`, a score above a threshold...) to one of these values:
-
-| Value            | Meaning                                                                                                                              |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `pass`           | The check ran and the software meets the indicator.                                                                                  |
-| `fail`           | The check ran and the software does not meet the indicator.                                                                          |
-| `not_applicable` | The indicator does not apply to this software, for example a Python linter run on a project with no Python code. Aggregators should leave these checks out of scores rather than count them as failures. |
-
-Values are lowercase strings. Do not use `true`/`false` or JSON booleans.
-
-`output` and `status` answer two different questions:
-
-- `status` tells whether the check ran. Use `schema:CompletedActionStatus` when the tool ran to the end, and `schema:FailedActionStatus` when it could not run (network error, service down, tool crash).
-- `output` gives the verdict. It is required when `status` is `schema:CompletedActionStatus` and must be absent otherwise, since a check that did not run has no verdict. Put the reason for the failure in `evidence`.
-
-The raw measurement (a percentage, a count, a score) goes in `raw_value`, and the criterion used to turn it into a verdict goes in `threshold`.
-
-A value for checks that ran but could not reach a conclusion (`indeterminate`) is under discussion in [issue #61](https://github.com/EVERSE-ResearchSoftware/schemas/issues/61).
 
 ## Properties
 
@@ -115,10 +96,15 @@ The specific quality indicator that this check assesses.
 
 ### rsqa:checkOutput
 
-The normalised verdict of the check: `pass`, `fail` or `not_applicable`. See [Check output values](#check-output-values).
+The result value of the check (i.e., true / false / indeterminate). 
+
+Accepted values: 
+- true: the check passes.
+- false: the check does not pass.
+- indeterminate: the check could not complete (e.g., an internet issue)
 
 - Domain: rsqa:CheckResult
-- Range: schema:Text (restricted to `pass`, `fail`, `not_applicable`)
+- Range: schema:Text
 - SubPropertyOf: schema:result
 
 ### rsqa:checkEvidence
@@ -151,7 +137,7 @@ To see an example of an assessment, see the [JSON-LD file](example.json) stored 
 
 ## Validation
 
-[`assessment_schema_validator.json`](assessment_schema_validator.json) is a [JSON Schema](https://json-schema.org/) (draft 2020-12) that checks an assessment file against this specification: required keys, allowed `output` and `status` values, date and URI formats. It validates the JSON document as written and does not expand the JSON-LD.
+[`assessment_schema_validator.json`](assessment_schema_validator.json) is a [JSON Schema](https://json-schema.org/) (draft 2020-12) that checks an assessment file against this specification: required keys, allowed `output` and `status` values, date and URI formats. It validates the JSON document as written and does not expand the JSON-LD. Extra keys are allowed, since JSON-LD documents may carry additional terms.
 
 With Python and [`jsonschema`](https://pypi.org/project/jsonschema/) (install `jsonschema[format]` so that date and URI formats are checked too):
 

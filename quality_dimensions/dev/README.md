@@ -1,9 +1,9 @@
 # RS Quality dimensions
-- Version: 0.0.2
+- Version: 0.0.3
 - Identifier (latest version): https://w3id.org/everse/rsqd#
-- Version identifier: https://w3id.org/everse/rsqd/0.0.2
-- Previus version: https://w3id.org/everse/rsqd/0.0.1
-- Date: April 1st, 2025
+- Version identifier: https://w3id.org/everse/rsqd/0.0.3
+- Previus version: https://w3id.org/everse/rsqd/0.0.2
+- Date: December 1st, 2026
 - Author: Daniel Garijo, Thomas Vuillaume, EVERSE Consortium
 
 This repository describes the RS quality dimensions used in the EVERSE project.
@@ -13,7 +13,7 @@ Namespaces used in this document:
 | Namespace prefix | Namespace URI |
 |---|---|
 |rsqd|[http://purl.org/dc/terms/](https://w3id.org/everse/rsqd#)|
-|schema|[http://schema.org/](http://schema.org/)| 
+|schema|[https://schema.org/](https://schema.org/)| 
 |dcterms|[http://purl.org/dc/terms/](http://purl.org/dc/terms/)|
 |vivo|[http://vivoweb.org/ontology/core#](http://vivoweb.org/ontology/core#)|
 
@@ -47,5 +47,5 @@ curl -sH "accept:application/ld+json" -L https://w3id.org/everse/rsqd
 The vocabulary has versioning enabled. To get a particular version add the version number in the URL:
 
 ```
-curl -sH "accept:application/ld+json" -L https://w3id.org/everse/rsqd/0.0.2
+curl -sH "accept:application/ld+json" -L https://w3id.org/everse/rsqd/0.0.3
 ```

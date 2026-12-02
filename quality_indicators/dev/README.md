@@ -1,9 +1,9 @@
 # RS Quality indicators metadata schema
-- Version: 0.0.2
+- Version: 0.0.3
 - Identifier: https://w3id.org/everse/rsqi#
-- Version identifier: https://w3id.org/everse/rsqi/0.0.2
-- Previous version: https://w3id.org/everse/rsqi/0.0.1
-- Date: April 3rd, 2025
+- Version identifier: https://w3id.org/everse/rsqi/0.0.3
+- Previous version: https://w3id.org/everse/rsqi/0.0.2
+- Date: December 1st, 2026
 - Author: Daniel Garijo, Faruk Biden, Thomas Vuillaume, EVERSE Consortium
 
 
@@ -13,6 +13,7 @@ Namespaces used in this document:
 
 | Namespace prefix | Namespace URI |
 |---|---|
+|schema|[https://schema.org/](https://schema.org/)
 |dcat|[http://www.w3.org/ns/dcat#](http://www.w3.org/ns/dcat#)|
 |dcterms|[http://purl.org/dc/terms/](http://purl.org/dc/terms/)|
 |dqv|[http://www.w3.org/ns/dqv#](http://www.w3.org/ns/dqv#)|
@@ -76,6 +77,6 @@ curl -sH "accept:application/ld+json" -L https://w3id.org/everse/rsqi
 The vocabulary has versioning enabled. To get a particular version add the version number in the URL:
 
 ```
-curl -sH "accept:application/ld+json" -L https://w3id.org/everse/rsqi/0.0.2
+curl -sH "accept:application/ld+json" -L https://w3id.org/everse/rsqi/0.0.3
 ```
 
