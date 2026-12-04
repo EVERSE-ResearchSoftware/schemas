@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="zensical-0.1.4">
+      <meta name="generator" content="zensical-0.1.5">
     
     
       
@@ -684,6 +684,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Example
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Validation
       </span>
     </span>
   </a>
@@ -2149,6 +2160,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Validation
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2269,6 +2291,7 @@
 </tr>
 </tbody>
 </table>
+<p>Required keys: <code>@context</code>, <code>@type</code>, <code>name</code>, <code>dateCreated</code>, <code>assessedSoftware</code> and <code>checks</code> (at least one check result). <code>dateCreated</code> is an ISO 8601 date-time with a time zone, e.g. <code>2025-06-19T17:52:00Z</code>.</p>
 <h3 id="check-result-rsqacheckresult">Check Result (rsqa:CheckResult)<a class="headerlink" href="#check-result-rsqacheckresult" title="Permanent link">&para;</a></h3>
 <p>Represents the outcome of a specific check performed as part of a software quality assessment. It is a subclass of schema:Action, capturing the process and result of evaluating a particular quality indicator.</p>
 <p>The following metadata attributes define a Check Result:</p>
@@ -2310,7 +2333,7 @@
 <td>Output</td>
 <td>output</td>
 <td><a href="https://w3id.org/everse/rsqa#checkOutput">rsqa:checkOutput</a></td>
-<td><a href="https://schema.org/Text">schema:Text</a>  (String)</td>
+<td>One of <code>true</code>, <code>false</code>, <code>indeterminate</code> (String). See <a href="#rsqacheckoutput">rsqa:checkOutput</a></td>
 </tr>
 <tr>
 <td>Evidence</td>
@@ -2318,8 +2341,23 @@
 <td><a href="https://w3id.org/everse/rsqa#checkEvidence">rsqa:checkEvidence</a></td>
 <td><a href="https://schema.org/Text">schema:Text</a>  (String)</td>
 </tr>
+<tr>
+<td>Raw value</td>
+<td>raw_value</td>
+<td><a href="https://w3id.org/everse/rsqa#checkRawValue">rsqa:checkRawValue</a></td>
+<td><a href="https://schema.org/Text">schema:Text</a>  (String)</td>
+</tr>
+<tr>
+<td>Threshold</td>
+<td>threshold</td>
+<td><a href="https://w3id.org/everse/rsqa#checkThreshold">rsqa:checkThreshold</a></td>
+<td><a href="https://schema.org/Text">schema:Text</a>  (String)</td>
+</tr>
 </tbody>
 </table>
+<p>Required keys: <code>@type</code>, <code>assessesIndicator</code>, <code>checkingSoftware</code>, <code>status</code> and <code>output</code>.</p>
+<p><code>output</code> is one of the lowercase strings <code>true</code>, <code>false</code> or <code>indeterminate</code>. Tools map their own result (<code>valid</code>, <code>pass</code>, a score above a threshold...) to one of these values. JSON booleans and other strings (<code>error</code>, <code>pass</code>...) are not valid.</p>
+<p>When <code>checkingSoftware</code> has an <code>@id</code>, it must follow the pattern <code>https://w3id.org/everse/tools/&lt;name&gt;</code>.</p>
 <h2 id="properties">Properties<a class="headerlink" href="#properties" title="Permanent link">&para;</a></h2>
 <h3 id="rsqaassessedsoftware">rsqa:assessedSoftware<a class="headerlink" href="#rsqaassessedsoftware" title="Permanent link">&para;</a></h3>
 <p>Links a SoftwareQualityAssessment to the SoftwareApplication that was assessed.</p>
@@ -2381,12 +2419,25 @@
 </ul>
 <h2 id="example">Example<a class="headerlink" href="#example" title="Permanent link">&para;</a></h2>
 <p>To see an example of an assessment, see the <a href="example.json">JSON-LD file</a> stored in this repository.</p>
+<h2 id="validation">Validation<a class="headerlink" href="#validation" title="Permanent link">&para;</a></h2>
+<p><a href="assessment_schema_validator.json"><code>assessment_schema_validator.json</code></a> is a <a href="https://json-schema.org/">JSON Schema</a> (draft 2020-12) that checks an assessment file against this specification: required keys, allowed <code>output</code> and <code>status</code> values, date and URI formats. It validates the JSON document as written and does not expand the JSON-LD. Extra keys are allowed, since JSON-LD documents may carry additional terms.</p>
+<p>With Python and <a href="https://pypi.org/project/jsonschema/"><code>jsonschema</code></a> (install <code>jsonschema[format]</code> so that date and URI formats are checked too):</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">jsonschema</span><span class="w"> </span><span class="kn">import</span> <span class="n">Draft202012Validator</span><span class="p">,</span> <span class="n">FormatChecker</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">schema</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="nb">open</span><span class="p">(</span><span class="s2">"assessment_schema_validator.json"</span><span class="p">))</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">assessment</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="nb">open</span><span class="p">(</span><span class="s2">"example.json"</span><span class="p">))</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">Draft202012Validator</span><span class="p">(</span><span class="n">schema</span><span class="p">,</span> <span class="n">format_checker</span><span class="o">=</span><span class="n">FormatChecker</span><span class="p">())</span><span class="o">.</span><span class="n">validate</span><span class="p">(</span><span class="n">assessment</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Or from the command line with <a href="https://pypi.org/project/check-jsonschema/"><code>check-jsonschema</code></a>:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>check-jsonschema --schemafile assessment_schema_validator.json example.json
+</span></code></pre></div>
 <p>The latest version of the vocabulary is accessible at <a href="https://w3id.org/everse/rsqa">https://w3id.org/everse/rsqa</a>.</p>
 <p>To obtain the JSON-LD context, just perform content negotiation as follows:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>curl -sH "accept:application/ld+json" -L https://w3id.org/everse/rsqa
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>curl -sH "accept:application/ld+json" -L https://w3id.org/everse/rsqa
 </span></code></pre></div>
 <p>The vocabulary has versioning enabled. To get a particular version add the version number in the URL:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>curl -sH "accept:application/ld+json" -L https://w3id.org/everse/rsqa/0.0.3
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>curl -sH "accept:application/ld+json" -L https://w3id.org/everse/rsqa/0.0.3
 </span></code></pre></div>
 
 
