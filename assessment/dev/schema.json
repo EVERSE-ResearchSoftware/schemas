@@ -1,6 +1,6 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://w3id.org/everse/rsqa/dev/assessment_schema_validator.json",
+    "$id": "https://everse.software/schemas/assessment/dev/schema.json",
     "title": "EVERSE Research Software Quality Assessment (RSQA) schema",
     "description": "Validates the JSON serialisation of an rsqa:SoftwareQualityAssessment. It checks structure and value formats only; it does not expand the JSON-LD.",
     "type": "object",

@@ -4,3 +4,10 @@ site/
 
 # Other
 .DS_Store
+
+# Python
+__pycache__/
+.pytest_cache/
+*.egg-info/
+build/
+dist/

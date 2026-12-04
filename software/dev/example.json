@@ -14,12 +14,12 @@
         "@id": "dim:fairness",
         "@type": "@id"
     },
-    "rs:measuresQualityIndicator": [
-        "https://w3id.org/everse/i/indicators/software_has_citation",
-        "https://w3id.org/everse/i/indicators/versioning_standards_use"
+    "measuresQualityIndicator": [
+        {"@id": "https://w3id.org/everse/i/indicators/software_has_citation"},
+        {"@id": "https://w3id.org/everse/i/indicators/versioning_standards_use"}
     ],
-    "rs:improvesQualityIndicator": [
-        "https://w3id.org/everse/i/indicators/software_documentation"
+    "improvesQualityIndicator": [
+        {"@id": "https://w3id.org/everse/i/indicators/software_documentation"}
     ],
     "howToUse": [
         "CI/CD",

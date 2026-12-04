@@ -14,6 +14,7 @@
     "source": { "@id": "dcterms:source", "@type": "@id"},
     "isPartOf": { "@id": "schema:isPartOf", "@type": "@id"},
     "abbreviation": { "@id": "vivo:abbreviation"},
+    "created": { "@id": "schema:dateCreated"},
 
     "SoftwareQualityDimension": { "@id": "rsqd:SoftwareQualityDimension", "@type": "@id"}
   },

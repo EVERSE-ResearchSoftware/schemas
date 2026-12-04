@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "everse-schemas"
+version = "0.1.0"
+description = "Validate files against the EVERSE metadata schemas (software, quality indicators, quality dimensions, assessments)"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.9"
+dependencies = [
+    "jsonschema[format-nongpl]>=4.18",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+everse-validate = "everse_schemas.cli:main"
+
+[project.urls]
+Homepage = "https://everse.software/schemas/"
+Repository = "https://github.com/EVERSE-ResearchSoftware/schemas"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/everse_schemas"]
+
+# Ship the schema folders inside the package, so the installed command works offline.
+[tool.hatch.build.targets.wheel.force-include]
+"assessment" = "everse_schemas/data/assessment"
+"quality_dimensions" = "everse_schemas/data/quality_dimensions"
+"quality_indicators" = "everse_schemas/data/quality_indicators"
+"software" = "everse_schemas/data/software"
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "src/",
+    "tests/",
+    "assessment/",
+    "quality_dimensions/",
+    "quality_indicators/",
+    "software/",
+    "action.yml",
+]

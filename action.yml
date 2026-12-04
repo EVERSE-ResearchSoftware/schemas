@@ -1,0 +1,75 @@
+name: EVERSE schema validation
+description: Validate JSON files against the EVERSE metadata schemas (software, quality indicators, quality dimensions, assessments).
+author: EVERSE
+
+branding:
+  icon: check-square
+  color: blue
+
+inputs:
+  paths:
+    description: >
+      Files, directories or glob patterns to validate, separated by spaces or new lines.
+      Directories are searched for *.json files whose @context names an EVERSE schema.
+    required: false
+    default: "."
+  schema:
+    description: >
+      Validate every file with this schema (software, quality_indicators, quality_dimensions
+      or assessment) instead of the one named by its @context.
+    required: false
+    default: ""
+  schema-version:
+    description: Schema version to use, e.g. dev or 0.0.3. Default is the version in each file's @context.
+    required: false
+    default: ""
+  python-version:
+    description: Python version used to run the validator.
+    required: false
+    default: "3.12"
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      id: python
+      with:
+        python-version: ${{ inputs.python-version }}
+        update-environment: false
+
+    - name: Install everse-validate
+      shell: bash
+      env:
+        PYTHON: ${{ steps.python.outputs.python-path }}
+        ACTION_PATH: ${{ github.action_path }}
+        VENV: ${{ runner.temp }}/everse-validate
+      run: |
+        "$PYTHON" -m venv "$VENV"
+        "$VENV/bin/python" -m pip install --quiet --disable-pip-version-check "$ACTION_PATH"
+
+    - name: Validate
+      shell: bash
+      env:
+        VENV: ${{ runner.temp }}/everse-validate
+        INPUT_PATHS: ${{ inputs.paths }}
+        INPUT_SCHEMA: ${{ inputs.schema }}
+        INPUT_SCHEMA_VERSION: ${{ inputs.schema-version }}
+      run: |
+        shopt -s globstar nullglob
+        args=()
+        [ -n "$INPUT_SCHEMA" ] && args+=(--schema "$INPUT_SCHEMA")
+        [ -n "$INPUT_SCHEMA_VERSION" ] && args+=(--schema-version "$INPUT_SCHEMA_VERSION")
+        # Split on whitespace without expanding, then expand each pattern on its own.
+        set -f
+        patterns=($INPUT_PATHS)
+        set +f
+        paths=()
+        for pattern in "${patterns[@]}"; do
+          matches=($pattern)
+          if [ ${#matches[@]} -eq 0 ]; then
+            echo "::error title=EVERSE validation::'$pattern' matches no file"
+            exit 2
+          fi
+          paths+=("${matches[@]}")
+        done
+        "$VENV/bin/everse-validate" --format github "${args[@]}" -- "${paths[@]}"

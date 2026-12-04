@@ -1,0 +1,222 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://everse.software/schemas/software/dev/schema.json",
+    "title": "EVERSE Research Software (RS) schema",
+    "description": "Validates the JSON serialisation of one research software tool (schema:SoftwareApplication) described with the EVERSE RS vocabulary. It checks structure and value formats only; it does not expand the JSON-LD. Catalogue rules, such as a fixed keyword list, belong in the repository that holds the catalogue.",
+    "type": "object",
+    "required": [
+        "@context",
+        "@id",
+        "@type",
+        "name",
+        "description",
+        "url",
+        "license",
+        "applicationCategory",
+        "hasQualityDimension"
+    ],
+    "additionalProperties": false,
+    "properties": {
+        "@context": {
+            "description": "JSON-LD context: https://w3id.org/everse/rs# or a versioned https://w3id.org/everse/rs/<version>",
+            "type": "string",
+            "pattern": "^https://w3id\\.org/everse/rs(#|/|/(dev|[0-9]+\\.[0-9]+\\.[0-9]+)/?)?$"
+        },
+        "@id": { "$ref": "#/$defs/uri" },
+        "@type": {
+            "oneOf": [
+                { "$ref": "#/$defs/softwareType" },
+                {
+                    "type": "array",
+                    "items": { "type": "string" },
+                    "contains": { "$ref": "#/$defs/softwareType" }
+                }
+            ]
+        },
+        "name": { "$ref": "#/$defs/nonEmptyString" },
+        "description": { "$ref": "#/$defs/nonEmptyString" },
+        "url": { "$ref": "#/$defs/uri" },
+        "codeRepository": { "$ref": "#/$defs/uri" },
+        "documentation": { "$ref": "#/$defs/uri" },
+        "identifier": {
+            "oneOf": [
+                { "$ref": "#/$defs/uri" },
+                { "$ref": "#/$defs/iriObject" },
+                { "type": "array", "items": { "oneOf": [{ "$ref": "#/$defs/uri" }, { "$ref": "#/$defs/iriObject" }] } }
+            ]
+        },
+        "featureList": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/nonEmptyString" }
+        },
+        "keywords": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "$ref": "#/$defs/nonEmptyString" }
+        },
+        "isAccessibleForFree": { "type": "boolean" },
+        "license": {
+            "description": "License URL(s), e.g. https://spdx.org/licenses/Apache-2.0, or a CreativeWork object",
+            "oneOf": [
+                { "$ref": "#/$defs/license" },
+                { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/license" } }
+            ]
+        },
+        "applicationCategory": {
+            "oneOf": [
+                { "$ref": "#/$defs/applicationCategory" },
+                { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/applicationCategory" } }
+            ]
+        },
+        "hasQualityDimension": {
+            "description": "Quality dimension(s) the tool addresses, see https://w3id.org/everse/i/dimensions/",
+            "oneOf": [
+                { "$ref": "#/$defs/dimensionRef" },
+                { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/dimensionRef" } }
+            ]
+        },
+        "measuresQualityIndicator": { "$ref": "#/$defs/indicatorRefs" },
+        "improvesQualityIndicator": { "$ref": "#/$defs/indicatorRefs" },
+        "howToUse": {
+            "oneOf": [
+                { "$ref": "#/$defs/howToUse" },
+                { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/howToUse" } }
+            ]
+        },
+        "usedBy": {
+            "description": "Science cluster(s) or communities using the tool, e.g. ENVRI, ESCAPE, LS-RI, PaNOSC, SSHOC. Free text is allowed.",
+            "oneOf": [
+                { "$ref": "#/$defs/nonEmptyString" },
+                { "type": "array", "items": { "$ref": "#/$defs/nonEmptyString" } }
+            ]
+        },
+        "appliesToProgrammingLanguage": {
+            "oneOf": [
+                { "$ref": "#/$defs/nonEmptyString" },
+                { "type": "array", "items": { "$ref": "#/$defs/nonEmptyString" } }
+            ]
+        },
+        "author": { "$ref": "#/$defs/agents" },
+        "maintainer": { "$ref": "#/$defs/agents" },
+        "dateCreated": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}(T.+)?$",
+            "anyOf": [
+                { "format": "date" },
+                { "format": "date-time" }
+            ]
+        }
+    },
+    "$defs": {
+        "nonEmptyString": { "type": "string", "minLength": 1 },
+        "uri": { "type": "string", "format": "uri" },
+        "iriObject": {
+            "type": "object",
+            "required": ["@id"],
+            "properties": {
+                "@id": { "$ref": "#/$defs/uri" }
+            }
+        },
+        "softwareType": {
+            "enum": ["SoftwareApplication", "schema:SoftwareApplication", "https://schema.org/SoftwareApplication"]
+        },
+        "license": {
+            "oneOf": [
+                { "$ref": "#/$defs/uri" },
+                { "$ref": "#/$defs/iriObject" },
+                {
+                    "type": "object",
+                    "required": ["@type"],
+                    "properties": {
+                        "@type": { "enum": ["CreativeWork", "schema:CreativeWork", "https://schema.org/CreativeWork"] },
+                        "name": { "type": "string" },
+                        "url": { "$ref": "#/$defs/uri" }
+                    }
+                }
+            ]
+        },
+        "applicationCategory": {
+            "type": "object",
+            "required": ["@id"],
+            "properties": {
+                "@id": {
+                    "description": "One of the RS application categories",
+                    "enum": [
+                        "rs:AnalysisCode",
+                        "rs:PrototypeTool",
+                        "rs:ResearchInfrastructureSoftware",
+                        "https://w3id.org/everse/rs#AnalysisCode",
+                        "https://w3id.org/everse/rs#PrototypeTool",
+                        "https://w3id.org/everse/rs#ResearchInfrastructureSoftware"
+                    ]
+                }
+            }
+        },
+        "dimensionRef": {
+            "description": "A dimension under https://w3id.org/everse/i/dimensions/, as dim:<name> or as the full IRI",
+            "type": "object",
+            "required": ["@id"],
+            "properties": {
+                "@id": {
+                    "type": "string",
+                    "pattern": "^(dim:|https://w3id\\.org/everse/i/dimensions/)[a-z0-9_]+$"
+                }
+            }
+        },
+        "indicatorRef": {
+            "description": "An indicator under https://w3id.org/everse/i/indicators/, as ind:<name>, as the full IRI or as {\"@id\": ...}",
+            "oneOf": [
+                { "$ref": "#/$defs/indicatorIri" },
+                {
+                    "type": "object",
+                    "required": ["@id"],
+                    "properties": {
+                        "@id": { "$ref": "#/$defs/indicatorIri" }
+                    }
+                }
+            ]
+        },
+        "indicatorIri": {
+            "type": "string",
+            "pattern": "^(ind:|https://w3id\\.org/everse/i/indicators/)[A-Za-z0-9_.-]+$"
+        },
+        "indicatorRefs": {
+            "oneOf": [
+                { "$ref": "#/$defs/indicatorRef" },
+                { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/indicatorRef" } }
+            ]
+        },
+        "howToUse": {
+            "enum": ["CI/CD", "command-line", "online-service", "library"]
+        },
+        "agent": {
+            "description": "A schema:Person or schema:Organization, inline or as a URI",
+            "oneOf": [
+                { "$ref": "#/$defs/uri" },
+                {
+                    "type": "object",
+                    "required": ["@type", "name"],
+                    "properties": {
+                        "@type": {
+                            "enum": [
+                                "schema:Person", "Person", "https://schema.org/Person",
+                                "schema:Organization", "Organization", "https://schema.org/Organization"
+                            ]
+                        },
+                        "@id": { "$ref": "#/$defs/uri" },
+                        "name": { "$ref": "#/$defs/nonEmptyString" },
+                        "email": { "type": "string", "format": "email" },
+                        "url": { "$ref": "#/$defs/uri" }
+                    }
+                }
+            ]
+        },
+        "agents": {
+            "oneOf": [
+                { "$ref": "#/$defs/agent" },
+                { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/agent" } }
+            ]
+        }
+    }
+}

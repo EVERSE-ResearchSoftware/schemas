@@ -95,6 +95,18 @@ If the community is not part of these clusters, it can be added as free text.
 
 To see an example of a tool, see [the example JSON-LD file](./example.json) in this repository.
 
+## Validation
+
+[`schema.json`](schema.json) is a [JSON Schema](https://json-schema.org/) (draft 2020-12) that checks a tool file against this specification: required keys, application categories, `howToUse` values, dimension and indicator references, URI formats. It validates the JSON document as written and does not expand the JSON-LD. Keys outside this specification are rejected, so typos in key names are caught.
+
+It is served at `https://everse.software/schemas/software/dev/schema.json`. From the command line with [`check-jsonschema`](https://pypi.org/project/check-jsonschema/):
+
+```
+check-jsonschema --schemafile https://everse.software/schemas/software/dev/schema.json my_file.json
+```
+
+With Python, install `jsonschema[format]` so that date and URI formats are checked too, and pass `format_checker=Draft202012Validator.FORMAT_CHECKER`.
+
 The latest version of the vocabulary is accessible at [https://w3id.org/everse/rs](https://w3id.org/everse/rs).
 
 To obtain the JSON-LD context, just perform content negotiation as follows:

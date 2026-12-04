@@ -137,7 +137,7 @@ To see an example of an assessment, see the [JSON-LD file](example.json) stored 
 
 ## Validation
 
-[`assessment_schema_validator.json`](assessment_schema_validator.json) is a [JSON Schema](https://json-schema.org/) (draft 2020-12) that checks an assessment file against this specification: required keys, allowed `output` and `status` values, date and URI formats. It validates the JSON document as written and does not expand the JSON-LD. Extra keys are allowed, since JSON-LD documents may carry additional terms.
+[`schema.json`](schema.json) is a [JSON Schema](https://json-schema.org/) (draft 2020-12) that checks an assessment file against this specification: required keys, allowed `output` and `status` values, date and URI formats. It validates the JSON document as written and does not expand the JSON-LD. Extra keys are allowed, since JSON-LD documents may carry additional terms.
 
 With Python and [`jsonschema`](https://pypi.org/project/jsonschema/) (install `jsonschema[format]` so that date and URI formats are checked too):
 
@@ -145,7 +145,7 @@ With Python and [`jsonschema`](https://pypi.org/project/jsonschema/) (install `j
 import json
 from jsonschema import Draft202012Validator, FormatChecker
 
-schema = json.load(open("assessment_schema_validator.json"))
+schema = json.load(open("schema.json"))
 assessment = json.load(open("example.json"))
 Draft202012Validator(schema, format_checker=FormatChecker()).validate(assessment)
 ```
@@ -153,7 +153,7 @@ Draft202012Validator(schema, format_checker=FormatChecker()).validate(assessment
 Or from the command line with [`check-jsonschema`](https://pypi.org/project/check-jsonschema/):
 
 ```
-check-jsonschema --schemafile assessment_schema_validator.json example.json
+check-jsonschema --schemafile schema.json example.json
 ```
 
 The latest version of the vocabulary is accessible at [https://w3id.org/everse/rsqa](https://w3id.org/everse/rsqa).
