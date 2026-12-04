@@ -36,6 +36,8 @@ The following metadata attributes define a Software Quality Assessment:
 | Assessed software | assessedSoftware | [rsqa:assessedSoftware](https://w3id.org/everse/rsqa#assessedSoftware) | [rs:SoftwareApplication](https://w3id.org/everse/rs#SoftwareApplication) (URL)                       |
 | Check results     | checks           | [rsqa:hasCheckResult](https://w3id.org/everse/rsqa#hasCheckResult)     | [rsqa:CheckResult](https://w3id.org/everse/rsqa#CheckResult) (Array)                                 |
 
+Required keys: `@context`, `@type`, `name`, `dateCreated`, `assessedSoftware` and `checks` (at least one check result). `dateCreated` is an ISO 8601 date-time with a time zone, e.g. `2025-06-19T17:52:00Z`.
+
 ### Check Result (rsqa:CheckResult)
 
 Represents the outcome of a specific check performed as part of a software quality assessment. It is a subclass of schema:Action, capturing the process and result of evaluating a particular quality indicator.
@@ -48,8 +50,16 @@ The following metadata attributes define a Check Result:
 | Checking software  | checkingSoftware  | [rsqa:checkingSoftware](https://w3id.org/everse/rsqa#checkingSoftware)   | [rs:SoftwareApplication](https://w3id.org/everse/rs#SoftwareApplication)                     |
 | Process            | process           | [schema:actionProcess](https://schema.org/actionProcess)                 | [schema:Text](https://schema.org/Text) (String)                                              |
 | Status             | status            | [schema:actionStatus](https://schema.org/actionStatus)                   | [schema:ActionStatusType](https://schema.org/ActionStatusType) (URL)                         |
-| Output             | output            | [rsqa:checkOutput](https://w3id.org/everse/rsqa#checkOutput)             | [schema:Text](https://schema.org/Text)  (String)                               |
+| Output             | output            | [rsqa:checkOutput](https://w3id.org/everse/rsqa#checkOutput)             | One of `true`, `false`, `indeterminate` (String). See [rsqa:checkOutput](#rsqacheckoutput) |
 | Evidence           | evidence          | [rsqa:checkEvidence](https://w3id.org/everse/rsqa#checkEvidence)         | [schema:Text](https://schema.org/Text)  (String)                               |
+| Raw value          | raw_value         | [rsqa:checkRawValue](https://w3id.org/everse/rsqa#checkRawValue)         | [schema:Text](https://schema.org/Text)  (String)                               |
+| Threshold          | threshold         | [rsqa:checkThreshold](https://w3id.org/everse/rsqa#checkThreshold)       | [schema:Text](https://schema.org/Text)  (String)                               |
+
+Required keys: `@type`, `assessesIndicator`, `checkingSoftware`, `status` and `output`.
+
+`output` is one of the lowercase strings `true`, `false` or `indeterminate`. Tools map their own result (`valid`, `pass`, a score above a threshold...) to one of these values. JSON booleans and other strings (`error`, `pass`...) are not valid.
+
+When `checkingSoftware` has an `@id`, it must follow the pattern `https://w3id.org/everse/tools/<name>`.
 
 ## Properties
 
@@ -124,6 +134,27 @@ The threshold or criteria used to interpret the raw value of the check. For exam
 ## Example
 
 To see an example of an assessment, see the [JSON-LD file](example.json) stored in this repository.
+
+## Validation
+
+[`assessment_schema_validator.json`](assessment_schema_validator.json) is a [JSON Schema](https://json-schema.org/) (draft 2020-12) that checks an assessment file against this specification: required keys, allowed `output` and `status` values, date and URI formats. It validates the JSON document as written and does not expand the JSON-LD. Extra keys are allowed, since JSON-LD documents may carry additional terms.
+
+With Python and [`jsonschema`](https://pypi.org/project/jsonschema/) (install `jsonschema[format]` so that date and URI formats are checked too):
+
+```python
+import json
+from jsonschema import Draft202012Validator, FormatChecker
+
+schema = json.load(open("assessment_schema_validator.json"))
+assessment = json.load(open("example.json"))
+Draft202012Validator(schema, format_checker=FormatChecker()).validate(assessment)
+```
+
+Or from the command line with [`check-jsonschema`](https://pypi.org/project/check-jsonschema/):
+
+```
+check-jsonschema --schemafile assessment_schema_validator.json example.json
+```
 
 The latest version of the vocabulary is accessible at [https://w3id.org/everse/rsqa](https://w3id.org/everse/rsqa).
 
