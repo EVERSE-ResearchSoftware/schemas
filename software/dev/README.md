@@ -58,7 +58,7 @@ Each of the categories have an identifier: `https://w3id.org/everse/rs#{id}` whe
 
 The dimensions recognized are described in https://w3id.org/everse/i/dimensions/
 
-Each of the dimensions has an identifier: `https://w3id.org/everse/rs#{id}` where the id is one of the keys used in the list above (e.g., `https://w3id.org/everse/rs#FAIRness`)
+Each of the dimensions has an identifier: `https://w3id.org/everse/i/dimensions/{id}`, written `dim:{id}` with the prefix defined in the context (e.g., `{"@id": "dim:fairness"}` for `https://w3id.org/everse/i/dimensions/fairness`)
 
 ### Quality indicators
 
