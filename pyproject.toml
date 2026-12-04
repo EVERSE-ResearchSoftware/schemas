@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Validate files against the EVERSE metadata schemas (software, quality indicators, quality dimensions, assessments)"
 readme = "README.md"
 license = "Apache-2.0"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 dependencies = [
     "jsonschema[format-nongpl]>=4.18",
 ]
