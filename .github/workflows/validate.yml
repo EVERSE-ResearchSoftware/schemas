@@ -1,0 +1,80 @@
+name: Validate schemas
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  schemas:
+    name: Validators, examples and CLI (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install the package
+        run: pip install -e ".[test]"
+
+      - name: Check validators, examples and CLI
+        run: python -m pytest -v tests/
+
+  action:
+    name: GitHub Action
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Valid files pass
+        uses: ./
+        with:
+          paths: |
+            */dev/example.json
+
+      - name: Write an invalid file
+        run: |
+          mkdir -p "$RUNNER_TEMP/bad"
+          echo '{"@context": "https://w3id.org/everse/rsqi#", "name": "x"}' > "$RUNNER_TEMP/bad/indicator.json"
+
+      - name: Invalid file fails
+        id: invalid
+        continue-on-error: true
+        uses: ./
+        with:
+          paths: ${{ runner.temp }}/bad
+
+      - name: Check that the invalid file failed
+        if: steps.invalid.outcome != 'failure'
+        run: |
+          echo "::error::the action accepted an invalid file"
+          exit 1
+
+  released-folders:
+    name: Released versions unchanged
+    runs-on: ubuntu-latest
+    if: github.event_name != 'workflow_dispatch'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check released version folders
+        env:
+          BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then
+            echo "No base commit to compare with, skipping."
+            exit 0
+          fi
+          python tests/check_released_folders.py "$BASE" "$GITHUB_SHA"

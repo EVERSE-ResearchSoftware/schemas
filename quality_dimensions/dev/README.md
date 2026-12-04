@@ -33,8 +33,21 @@ The following metadata attributes define a Research Software Quality dimension:
 |Is part of another dimension (in case there is a hierarcy)|isPartOf|[schema:isPartOf](https://schema.org/isPartOf)|[rsqd:SoftwareQualityDimension](https://w3id.org/everse/rsqd#research-software-quality-dimension) (URL)|
 |Definition source (in case the quality dimension is defined elsewhere, e.g., ISO standard)|source|[dcterms:source](http://purl.org/dc/terms/source)|[schema:URL](https://schema.org/URL) (URL)|
 |Abbreviation|abbreviation|[vivo:abbreviation](http://vivoweb.org/ontology/core#abbreviation)|[schema:Text](https://schema.org/Text) (String)|
+|Creation date|created|[schema:dateCreated](https://schema.org/dateCreated)|[schema:DateTime](https://schema.org/DateTime) (String)|
 
 To see an example of a dimension, see the [JSON file](example.json) or the [the YAML file](example.yaml) stored in this repository.
+
+## Validation
+
+[`schema.json`](schema.json) is a [JSON Schema](https://json-schema.org/) (draft 2020-12) that checks a dimension file against this specification: required keys, source and parent references, date and URI formats. It validates the JSON document as written and does not expand the JSON-LD. Keys outside this specification are rejected, so typos in key names are caught.
+
+It is served at `https://everse.software/schemas/quality_dimensions/dev/schema.json`. From the command line with [`check-jsonschema`](https://pypi.org/project/check-jsonschema/):
+
+```
+check-jsonschema --schemafile https://everse.software/schemas/quality_dimensions/dev/schema.json my_file.json
+```
+
+With Python, install `jsonschema[format]` so that date and URI formats are checked too, and pass `format_checker=Draft202012Validator.FORMAT_CHECKER`.
 
 The latest version of the vocabulary is accessible at [https://w3id.org/everse/rsqd](https://w3id.org/everse/rsqd)
 

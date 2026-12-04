@@ -66,6 +66,18 @@ The `description` of an indicator should address:
 
 To see an example of an indicator, see the [JSON file](example.json) or the [the YAML file](example.yaml) stored in this repository.
 
+## Validation
+
+[`schema.json`](schema.json) is a [JSON Schema](https://json-schema.org/) (draft 2020-12) that checks an indicator file against this specification: required keys, identifier and dimension references, agent types, date and URI formats. It validates the JSON document as written and does not expand the JSON-LD. Keys outside this specification are rejected, so typos in key names are caught.
+
+It is served at `https://everse.software/schemas/quality_indicators/dev/schema.json`. From the command line with [`check-jsonschema`](https://pypi.org/project/check-jsonschema/):
+
+```
+check-jsonschema --schemafile https://everse.software/schemas/quality_indicators/dev/schema.json my_file.json
+```
+
+With Python, install `jsonschema[format]` so that date and URI formats are checked too, and pass `format_checker=Draft202012Validator.FORMAT_CHECKER`.
+
 The latest version of the vocabulary is accessible at [https://w3id.org/everse/rsqi](https://w3id.org/everse/rsqi).
 
 To obtain the JSON-LD context, just perform content negotiation as follows:

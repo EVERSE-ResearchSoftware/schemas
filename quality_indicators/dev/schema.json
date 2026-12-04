@@ -1,0 +1,148 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://everse.software/schemas/quality_indicators/dev/schema.json",
+    "title": "EVERSE Research Software Quality Indicator (RSQI) schema",
+    "description": "Validates the JSON serialisation of one rsqi:SoftwareQualityIndicator. It checks structure and value formats only; it does not expand the JSON-LD.",
+    "type": "object",
+    "required": [
+        "@context",
+        "@id",
+        "@type",
+        "name",
+        "abbreviation",
+        "description",
+        "identifier",
+        "contact",
+        "version",
+        "qualityDimension"
+    ],
+    "additionalProperties": false,
+    "properties": {
+        "@context": {
+            "description": "JSON-LD context: https://w3id.org/everse/rsqi# or a versioned https://w3id.org/everse/rsqi/<version>",
+            "type": "string",
+            "pattern": "^https://w3id\\.org/everse/rsqi(#|/|/(dev|[0-9]+\\.[0-9]+\\.[0-9]+)/?)?$"
+        },
+        "@id": { "$ref": "#/$defs/uri" },
+        "@type": {
+            "enum": ["SoftwareQualityIndicator", "rsqi:SoftwareQualityIndicator", "https://w3id.org/everse/rsqi#SoftwareQualityIndicator"]
+        },
+        "name": { "$ref": "#/$defs/nonEmptyString" },
+        "abbreviation": {
+            "description": "Short name of the indicator, e.g. code_smells_ok",
+            "$ref": "#/$defs/nonEmptyString"
+        },
+        "alternateName": { "type": "string" },
+        "description": {
+            "description": "Should answer: what is measured, why, what must be provided, how the measurement runs, and what counts as a valid result.",
+            "$ref": "#/$defs/nonEmptyString"
+        },
+        "identifier": {
+            "description": "Identifier of the indicator, as a URI or as {\"@id\": URI}",
+            "oneOf": [
+                { "$ref": "#/$defs/uri" },
+                { "$ref": "#/$defs/iriObject" }
+            ]
+        },
+        "status": {
+            "description": "Status of the indicator, e.g. Active or Deprecated",
+            "type": "string"
+        },
+        "keywords": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+        },
+        "version": { "type": "string" },
+        "created": { "$ref": "#/$defs/date" },
+        "author": { "$ref": "#/$defs/agents" },
+        "contact": { "$ref": "#/$defs/agents" },
+        "qualityDimension": {
+            "description": "Quality dimension(s) the indicator measures, see https://w3id.org/everse/i/dimensions/",
+            "oneOf": [
+                { "$ref": "#/$defs/iriObject" },
+                { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/iriObject" } }
+            ]
+        },
+        "source": {
+            "description": "Document, website or specification the indicator comes from",
+            "oneOf": [
+                { "$ref": "#/$defs/source" },
+                { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/source" } }
+            ]
+        },
+        "sameAs": {
+            "oneOf": [
+                { "$ref": "#/$defs/uri" },
+                { "type": "array", "items": { "$ref": "#/$defs/uri" } }
+            ]
+        }
+    },
+    "$defs": {
+        "nonEmptyString": { "type": "string", "minLength": 1 },
+        "uri": { "type": "string", "format": "uri" },
+        "iriObject": {
+            "type": "object",
+            "required": ["@id"],
+            "properties": {
+                "@id": { "$ref": "#/$defs/uri" }
+            }
+        },
+        "date": {
+            "description": "ISO 8601 date (YYYY-MM-DD) or date-time",
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}(T.+)?$",
+            "anyOf": [
+                { "format": "date" },
+                { "format": "date-time" }
+            ]
+        },
+        "agent": {
+            "description": "A schema:Person or schema:Organization, inline or as a URI",
+            "oneOf": [
+                { "$ref": "#/$defs/uri" },
+                {
+                    "type": "object",
+                    "required": ["@type", "name"],
+                    "properties": {
+                        "@type": {
+                            "enum": [
+                                "schema:Person", "Person", "https://schema.org/Person",
+                                "schema:Organization", "Organization", "https://schema.org/Organization"
+                            ]
+                        },
+                        "@id": { "$ref": "#/$defs/uri" },
+                        "name": { "$ref": "#/$defs/nonEmptyString" },
+                        "email": { "type": "string", "format": "email" },
+                        "url": { "$ref": "#/$defs/uri" }
+                    }
+                }
+            ]
+        },
+        "agents": {
+            "oneOf": [
+                { "$ref": "#/$defs/agent" },
+                { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/agent" } }
+            ]
+        },
+        "source": {
+            "description": "A URL, or an object with an @id or url and an optional name",
+            "oneOf": [
+                { "$ref": "#/$defs/uri" },
+                {
+                    "type": "object",
+                    "anyOf": [
+                        { "required": ["@id"] },
+                        { "required": ["url"] }
+                    ],
+                    "properties": {
+                        "@id": { "$ref": "#/$defs/uri" },
+                        "@type": { "type": "string" },
+                        "identifier": { "type": "string" },
+                        "url": { "$ref": "#/$defs/uri" },
+                        "name": { "type": "string" }
+                    }
+                }
+            ]
+        }
+    }
+}
